@@ -1,0 +1,55 @@
+C51 COMPILER V9.55   MAIN                                                                  11/23/2024 21:52:12 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\360Downloads\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings
+                    -\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <STC15F2K60S2.h>
+   2          #include "User.c"
+   3          
+   4          unsigned char DTbuf[]={1,9,4,9,1,0,0,1};
+   5          
+   6          void Timer2Init(void)
+   7          {
+   8   1        AUXR &= 0xf3;//1111_0011
+   9   1        T2H = (65536-2000)/256;
+  10   1        T2L = (65536-2000)%256;
+  11   1        AUXR |= 0x10;
+  12   1      } 
+  13          
+  14          void Timer2isr() interrupt 12
+  15          {
+  16   1        static unsigned char DTno = 0xFF;//1111 1111
+  17   1        DTno++;
+  18   1        DTno &= 0x07;
+  19   1        DT_drv(DTno,DTbuf[DTno]);
+  20   1      }
+  21          
+  22          void main()
+  23          {
+  24   1          BEEP_off();
+  25   1          RELAY_off();
+  26   1          LED_drv(0xff);
+  27   1          Timer2Init();
+  28   1          IE2 |= 0x04;
+  29   1          EA = 1;
+  30   1          while(1);
+  31   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    224    ----
+   CONSTANT SIZE    =     18    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      9       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

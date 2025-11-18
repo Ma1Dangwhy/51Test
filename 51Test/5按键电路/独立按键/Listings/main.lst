@@ -1,0 +1,52 @@
+C51 COMPILER V9.55   MAIN                                                                  02/01/2025 14:42:07 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\360Downloads\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings
+                    -\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <reg52.h>
+   2          #include "User.h" 
+   3          sbit S7 = P3^0;
+   4          sbit S6 = P3^1;
+   5          sbit S5 = P3^2;
+   6          sbit S4 = P3^3;
+   7          unsigned char ScanKeys_Alone()
+   8          { unsigned char KeyVal = 0;
+   9   1      if(S7 == 0) { Delay1ms(500); if(S7 == 0) KeyVal = 7; }
+  10   1      if(S6 == 0) { Delay1ms(500); if(S6 == 0) KeyVal = 6; }
+  11   1      if(S5 == 0) { Delay1ms(500); if(S5 == 0) KeyVal = 5; }
+  12   1      if(S4 == 0) { Delay1ms(500); if(S4 == 0) KeyVal = 4; }
+  13   1      return KeyVal; }
+  14          
+  15          void main()
+  16          { unsigned char keycode;
+  17   1      LED_drv(0xff);
+  18   1      while(1) {
+  19   2      //读取按键编码
+  20   2      keycode = ScanKeys_Alone();
+  21   2      //驱动LED显示按键编码
+  22   2      switch ( keycode ) {
+  23   3      case 7: { LED_drv(~0x07); DT_drv(0,7); keycode=~keycode; break; }
+  24   3      case 6: { LED_drv(~0x06); DT_drv(0,6);keycode=~keycode; break; }
+  25   3      case 5: { LED_drv(~0x05); DT_drv(0,5);keycode=~keycode; break; }
+  26   3      case 4: { LED_drv(~0x04); DT_drv(0,4);keycode=~keycode; break; }
+  27   3      default: { LED_drv(~0x00); DT_drv(0,0);keycode=~keycode; break; }
+  28   3      } } }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    278    ----
+   CONSTANT SIZE    =     18    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

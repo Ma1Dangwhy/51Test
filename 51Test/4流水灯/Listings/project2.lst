@@ -1,0 +1,110 @@
+C51 COMPILER V9.55   PROJECT2                                                              11/03/2024 21:27:04 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE PROJECT2
+OBJECT MODULE PLACED IN .\Objects\project2.obj
+COMPILER INVOKED BY: D:\keil\C51\BIN\C51.EXE project2.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\pro
+                    -ject2.lst) TABS(2) OBJECT(.\Objects\project2.obj)
+
+line level    source
+
+   1          #include <reg52.h>
+   2          #include <user.h>
+   3          //code char NUM[]={0xFE,0xFD,0xFB,0xF7,0xEF,0xDF,0xBF,0x7F};
+   4          void DTdisp_static()
+   5          { unsigned char i,j;
+   6   1      
+   7   1      for(i = 0; i < 8; i++) 
+   8   1      { for(j = 0; j < 10; j++) 
+   9   2      { DT_drv( i, j ); 
+  10   3      Delay1ms(1000); }
+  11   2      }
+  12   1      
+  13   1      for (j = 0; j < 16; j++)
+  14   1      { 
+  15   2      P0 = SEGcode[j];
+  16   2      DTseg_en; 
+  17   2      ALL_off; 
+  18   2      
+  19   2      P0 = 0xff;
+  20   2      DTbit_en; 
+  21   2      ALL_off; 
+  22   2      Delay1ms(1000);
+  23   2      }
+  24   1      }
+  25          
+  26          void DT ()
+  27          { BEEP_off();
+  28   1      RELAY_off();
+  29   1      LED_drv(0xff);
+  30   1       while(1) 
+  31   1       {
+  32   2         DT_drv(0,1);
+  33   2         Delay1ms(1000);
+  34   2         DT_drv(1,9);
+  35   2         Delay1ms(1000);
+  36   2         DT_drv(2,4);
+  37   2         Delay1ms(1000);
+  38   2         DT_drv(3,9);
+  39   2         Delay1ms(1000);
+  40   2         DT_drv(4,1);
+  41   2         Delay1ms(1000);
+  42   2         DT_drv(5,0);
+  43   2         Delay1ms(1000);
+  44   2         DT_drv(6,0);
+  45   2         Delay1ms(1000);
+  46   2         DT_drv(7,1);
+  47   2         Delay1ms(1000);
+  48   2       
+  49   2       }
+  50   1      }
+  51          
+  52          void LED_running()
+  53          {
+  54   1         while(1)
+C51 COMPILER V9.55   PROJECT2                                                              11/03/2024 21:27:04 PAGE 2   
+
+  55   1        {
+  56   2          unsigned char i;
+  57   2          P2=0x9F;
+  58   2          for(i=0;i<9;i++)
+  59   2          {
+  60   3            P0=~(0x01<<i);
+  61   3            Delay1ms(1000);
+  62   3            P0=0xFF;
+  63   3            Delay1ms(1000);
+  64   3          }
+  65   2          
+  66   2          for(i=0;i<9;i++)
+  67   2          {
+  68   3            P0=~(0x80>>i);
+  69   3            Delay1ms(1000);
+  70   3            P0=0xFF;
+  71   3            Delay1ms(1000);
+  72   3          }
+  73   2          
+  74   2        }
+  75   1      }
+  76          
+  77          void main()
+  78          {
+  79   1        while(1)
+  80   1        {
+  81   2          DT();
+  82   2        
+  83   2        }   
+  84   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    356    ----
+   CONSTANT SIZE    =     18    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       3
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

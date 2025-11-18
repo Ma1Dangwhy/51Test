@@ -1,0 +1,78 @@
+C51 COMPILER V9.55   MAIN                                                                  11/27/2024 22:28:06 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\360Downloads\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings
+                    -\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <reg52.h>
+   2          #include <User.c>
+   3          
+   4          sbit S7 = P3^0;
+   5          sbit S6 = P3^1;
+   6          sbit S5 = P3^2;
+   7          sbit S4 = P3^3;
+   8          
+   9          //定义按键扫描缓冲区
+  10          unsigned char S7buf = 0xff, S6buf = 0xff;
+  11          unsigned char S5buf = 0xff, S4buf = 0xff;
+  12          
+  13          //定时器T1初始化子程序
+  14          void Timer1init ()
+  15          { 
+  16   1        //设置T1为模式0：16位定时,自动重装
+  17   1        TMOD &= 0x0f; // bits:0000_xxxx
+  18   1        // 2ms定时,[12T]赋初值
+  19   1        TH1 = (65536 - 2000)/256;
+  20   1        TL1 = (65536 - 2000)%256;
+  21   1        ET1 = 1; // 允许T1中断
+  22   1        EA = 1; // 开总中断
+  23   1        TR1 = 1; 
+  24   1      } // 启动T1
+  25          
+  26          //定时器T1中断服务程序
+  27          void Timer1isr() interrupt 3
+  28          { //读取按键状态,左移存入缓冲区
+  29   1        S7buf=(S7buf << 1)|S7;
+  30   1        S6buf=(S6buf << 1)|S6;
+  31   1        S5buf=(S5buf << 1)|S5;
+  32   1        S4buf=(S4buf << 1)|S4;
+  33   1      }
+  34          
+  35          //主程序
+  36          void main()
+  37          { 
+  38   1        BEEP_off(); //关蜂鸣器
+  39   1        RELAY_off(); //关继电器
+  40   1        LED_drv(0xff); //关LED
+  41   1        DT_drv(0,27); //关第1个数码管
+  42   1        Timer1init();
+  43   1      //循环检测按状态,驱动0号数码管显示键值
+  44   1      while(1)
+  45   1      { 
+  46   2        if ( S7buf == 0x00 ) DT_drv(0,7);
+  47   2        else if ( S6buf == 0x00 ) DT_drv(0,6);
+  48   2        else if ( S5buf == 0x00 ) DT_drv(0,5);
+  49   2        else if ( S4buf == 0x00 ) DT_drv(0,4);
+  50   2        else DT_drv(0,17);
+  51   2       }
+  52   1      }
+
+
+C51 COMPILER V9.55   MAIN                                                                  11/27/2024 22:28:06 PAGE 2   
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    287    ----
+   CONSTANT SIZE    =     18    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      4       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

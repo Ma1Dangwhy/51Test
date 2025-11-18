@@ -1,0 +1,77 @@
+C51 COMPILER V9.55   DS1302                                                                01/03/2025 21:38:17 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE DS1302
+OBJECT MODULE PLACED IN .\Objects\DS1302.obj
+COMPILER INVOKED BY: D:\360Downloads\C51\BIN\C51.EXE DS1302.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listin
+                    -gs\DS1302.lst) TABS(2) OBJECT(.\Objects\DS1302.obj)
+
+line level    source
+
+   1          #include <reg52.h>
+   2          #include <intrins.h>
+   3          void Write_Ds1302
+   4          (unsigned char temp)
+   5          { unsigned char i;
+   6   1      for (i=0;i<8;i++)
+   7   1      { SCK = 0;
+*** ERROR C202 IN LINE 7 OF DS1302.c: 'SCK': undefined identifier
+   8   2      SDA = temp & 0x01;
+*** ERROR C202 IN LINE 8 OF DS1302.c: 'SDA': undefined identifier
+   9   2      temp >>= 1;
+  10   2      SCK = 1;
+*** ERROR C202 IN LINE 10 OF DS1302.c: 'SCK': undefined identifier
+  11   2      }
+  12   1      }
+  13          
+  14          //写(单字节)数据子程序
+  15          void Write_Ds1302_Byte
+  16          ( unsigned char address, unsigned char dat )
+  17          { RST=0; _nop_();
+*** ERROR C202 IN LINE 17 OF DS1302.c: 'RST': undefined identifier
+  18   1      SCK=0; _nop_();
+*** ERROR C202 IN LINE 18 OF DS1302.c: 'SCK': undefined identifier
+  19   1      RST=1; _nop_();
+*** ERROR C202 IN LINE 19 OF DS1302.c: 'RST': undefined identifier
+  20   1      Write_Ds1302(address);
+  21   1      Write_Ds1302(dat);
+  22   1      RST=0; }
+*** ERROR C202 IN LINE 22 OF DS1302.c: 'RST': undefined identifier
+  23          //读(单字节)数据子程序
+  24          unsigned char
+  25          Read_Ds1302_Byte
+  26          ( unsigned char address )
+  27          { unsigned char i,temp=0x00;
+  28   1        
+  29   1        RST=0; _nop_();
+*** ERROR C202 IN LINE 29 OF DS1302.c: 'RST': undefined identifier
+  30   1      SCK=0; _nop_();
+*** ERROR C202 IN LINE 30 OF DS1302.c: 'SCK': undefined identifier
+  31   1      RST=1; _nop_();
+*** ERROR C202 IN LINE 31 OF DS1302.c: 'RST': undefined identifier
+  32   1      Write_Ds1302(address);
+  33   1      for ( i=0;i<8;i++ )
+  34   1      { SCK = 0;
+*** ERROR C202 IN LINE 34 OF DS1302.c: 'SCK': undefined identifier
+  35   2      temp >> =1;
+*** ERROR C141 IN LINE 35 OF DS1302.c: syntax error near '='
+  36   2      if(SDA) temp |= 0x80;
+*** ERROR C202 IN LINE 36 OF DS1302.c: 'SDA': undefined identifier
+  37   2      SCK=1; }
+*** ERROR C202 IN LINE 37 OF DS1302.c: 'SCK': undefined identifier
+  38   1      RST=0; _nop_();
+*** ERROR C202 IN LINE 38 OF DS1302.c: 'RST': undefined identifier
+  39   1      SCK=0; _nop_();
+C51 COMPILER V9.55   DS1302                                                                01/03/2025 21:38:17 PAGE 2   
+
+*** ERROR C202 IN LINE 39 OF DS1302.c: 'SCK': undefined identifier
+  40   1      SCK=1; _nop_();
+*** ERROR C202 IN LINE 40 OF DS1302.c: 'SCK': undefined identifier
+  41   1      SDA=0; _nop_();
+*** ERROR C202 IN LINE 41 OF DS1302.c: 'SDA': undefined identifier
+  42   1      SDA=1; _nop_();
+*** ERROR C202 IN LINE 42 OF DS1302.c: 'SDA': undefined identifier
+  43   1      return (temp);
+  44   1      }
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  19 ERROR(S)

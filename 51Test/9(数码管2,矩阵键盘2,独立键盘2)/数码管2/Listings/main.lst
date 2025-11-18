@@ -1,0 +1,83 @@
+C51 COMPILER V9.55   MAIN                                                                  11/27/2024 21:51:27 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\360Downloads\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings
+                    -\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <reg52.h>
+   2          #include <User.c>
+   3          
+   4          //数码管段码
+   5          unsigned char DTseg_tap[24] = {0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff, 
+   6                                         0xc0,0xf9,0xa4,0xb0,0x99,0x92,0x82,0xf8,
+   7                                         0x80,0x90,0x88,0x80,0xc6,0xa1,0x86,0x8e};
+   8          
+   9          //数码管位码
+  10          unsigned char code DTbit_tab[8] = {0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80};
+  11          
+  12          void Timer1Init ()
+  13          {
+  14   1      //设置T1为模式0(16位定时,自动重装初值)
+  15   1      TMOD &= 0x0f; // 位与后赋值
+  16   1      // 2ms定时,[12T]赋初值
+  17   1      TH1 = (65536 - 2000) / 256;
+  18   1      TL1 = (65536 - 2000) % 256;
+  19   1      ET1 = 1; // 允许T1中断
+  20   1      EA = 1; // 开放总中断
+  21   1      TR1 = 1; // 启动T1
+  22   1      }
+  23          
+  24          void Timer1isr () interrupt 3
+  25          {
+  26   1        //定义数码管序号变量,并赋初值为255
+  27   1        static unsigned char DTno = 0xff;
+  28   1        static unsigned char offset = 0; //定义偏移指针
+  29   1        static unsigned char times = 0; //定义中断次数统计变量
+  30   1        DTno++;
+  31   1        DTno &= 0x07;
+  32   1        DTseg_en;
+  33   1        if ( (DTno + offset ) < 24 ) //指针没有超出24（8位blank+16位数码）
+  34   1        P0 = DTseg_tap[ DTno + offset ]; //直接查找段码
+  35   1        else
+  36   1        P0 = DTseg_tap[ DTno+offset-24 ]; //指针超过24位，折返查找段码
+  37   1        DTbit_en; //打开位码通道
+  38   1        P0 = DTbit_tab[DTno]; //送位码
+  39   1        times++; //中断次数加1
+  40   1        if ( times == 100 ) //如果时间等于2ms*100=200ms
+  41   1        {
+  42   2          times =0; //刷新次数清零
+  43   2          offset++ ; //偏移指针加1
+  44   2          if ( offset >= 24 ) 
+  45   2            offset = 0 ; //超出段码表末时折返
+  46   2        }
+  47   1      }
+  48          
+  49          
+  50          void main()
+  51          {
+  52   1        BEEP_off(); //关闭蜂鸣器
+  53   1        RELAY_off(); //断开继电器
+  54   1        LED_drv(0xff); //熄灭LED
+C51 COMPILER V9.55   MAIN                                                                  11/27/2024 21:51:27 PAGE 2   
+
+  55   1        Timer1Init (); //定时器初始化
+  56   1        while(1) ;
+  57   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    291    ----
+   CONSTANT SIZE    =     26    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     27       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

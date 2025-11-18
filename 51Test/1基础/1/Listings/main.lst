@@ -1,0 +1,57 @@
+C51 COMPILER V9.55   MAIN                                                                  10/31/2024 11:35:33 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\keil\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\main.ls
+                    -t) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <reg52.h>
+   2          
+   3          sbit K1=P3^1;
+   4          //sbit LED1=P2^0;
+   5          
+   6          void Delay1ms(unsigned int xms)   
+   7          {
+   8   1        while(xms)
+   9   1        {
+  10   2        unsigned char i, j;
+  11   2        i = 2;
+  12   2        j = 239;
+  13   2        do
+  14   2        {while (--j);
+  15   3          } while (--i);
+  16   2           xms=xms-1;
+  17   2        }
+  18   1      }
+  19          
+  20          void main()
+  21          {
+  22   1         while(1)
+  23   1        {
+  24   2          while(K1==1)
+  25   2          {
+  26   3            Delay1ms(100);
+  27   3            if(K1==0)
+  28   3           {
+  29   4            P2=~P2;
+  30   4           }
+  31   3          } 
+  32   2        }
+  33   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     42    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

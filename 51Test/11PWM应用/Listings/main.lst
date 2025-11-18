@@ -1,0 +1,139 @@
+C51 COMPILER V9.55   MAIN                                                                  02/07/2025 21:09:26 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\360Downloads\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings
+                    -\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <reg52.h>
+   2          #include <User.c>
+   3          
+   4          sbit S4=P3^3;//显示当前状态信息键
+   5          sbit S7=P3^0;//呼吸灯流动方向控制键
+   6          
+   7          unsigned char S4no = 0; //S4按键次数统计：0~2
+   8          unsigned char Duty = 0; //占空比,初值为0
+   9          unsigned char LEDno = 0; //当前LED灯号：0~7
+  10          
+  11          bit KEYpressed; //按键按下状态标志
+  12          bit PWM; //PWM信号
+  13          
+  14          //状态信息显示子程序
+  15          void LEDinfo_display(void)
+  16          {
+  17   1        DT_drv (0,LEDno+1); Delay1ms(5); //显示LED号
+  18   1        DT_drv (6, Duty); Delay1ms(5); //显示占空比
+  19   1        DT_drv (7,0); Delay1ms(5); //显示0
+  20   1      }
+  21          
+  22          //定义关闭所有数码管子程序
+  23          void AllDTs_off(void)
+  24          {
+  25   1        P0 = 0xff; DTseg_en; ALL_off;
+  26   1        P0 = 0xff; DTbit_en; ALL_off;
+  27   1      }
+  28          
+  29          //T0初始化子程序
+  30          void Timer0Init()
+  31          {
+  32   1      //AUXR &= 0x7F; //设置定时器T0为12T时钟
+  33   1      //设置T0为16位定时器，自动重装初值方式
+  34   1      TMOD &= 0xf0; //位与后赋值
+  35   1      //定时0.5ms,@12MHz
+  36   1      TH0 = (65536 - 500) / 256;
+  37   1      TL0 = (65536 - 500) % 256;
+  38   1      ET0 = 1; //开T0中断
+  39   1      EA = 1; //开放总中断
+  40   1      TR0 = 1; //启动T0
+  41   1      }
+  42          
+  43          //T0中断服务程序
+  44          void Timer0isr() interrupt 1
+  45          { 
+  46   1        static unsigned int times = 0;//中断次数统计变量：0~2000
+  47   1        if(S4==0)
+  48   1        {
+  49   2          LED_drv(~0x18);
+  50   2          AllDTs_off();
+  51   2          return;
+  52   2        }
+  53   1      //如果按键处于按下状态,不处理直接返回
+  54   1        if ( KEYpressed ) return;
+C51 COMPILER V9.55   MAIN                                                                  02/07/2025 21:09:26 PAGE 2   
+
+  55   1      //PWM信号生成与LED驱动
+  56   1        times++; //中断次数计数
+  57   1        //如果一次呼吸过程结束
+  58   1        if ( times == 2000 )
+  59   1        {
+  60   2          times = 0; //重新开始计数
+  61   2          if ( S4no == 1 )//根据S4按键的次数调整呼吸灯流动方向
+  62   2          LEDno++;
+  63   2          else
+  64   2          LEDno--;
+  65   2          LEDno &= 0x07;//LED序号越界处理,截取变量LEDno后3位
+  66   2        }
+  67   1        //每计数100次重新定义占空比(0~9)
+  68   1        if ((times % 100) == 0 )
+  69   1        if (times < 1000) Duty = ( times / 100 ) ;
+  70   1        else Duty = 19 - (times / 100) ;
+  71   1        PWM = ( (times % 10) < Duty ) ? 1:0;//每计数10次生成一个PWM周期
+  72   1        if ( PWM ) LED_drv(~(0x01<<LEDno)); //驱动LED显示
+  73   1        else LED_drv(0xff);
+  74   1      }
+  75            
+  76          //按键扫描子程序
+  77          void ScanKeys()
+  78          {
+  79   1      //如果S4按下
+  80   1        if ( S4 == 0 )
+  81   1        { Delay1ms(20); //延时消抖
+  82   2        if ( S4 == 0) KEYpressed = 1; //如果S4仍处于按下状态,设置KEYpressed有效
+  83   2        while( S4 == 0); //等待S4释放
+  84   2        KEYpressed = 0;//S4已释放,设置KEYpressed无效
+  85   2        S4no++; //S4按键次数加1
+  86   2        if( S4no > 2 ) S4no = 1;//如果S4按键次数大于2，则转为1
+  87   2        }
+  88   1        //如果S7按下
+  89   1        if ( S7 == 0)
+  90   1        { Delay1ms(20); //延时消抖
+  91   2          if ( S7 == 0) //如果S7仍处于按下状态
+  92   2          {
+  93   3            KEYpressed = 1; //设置KEYpressed有效
+  94   3            while (S7 == 0) LEDinfo_display();//S7按下期间,显示当前灯号及占空比
+  95   3            KEYpressed = 0;// S7已释放,设置KEYpressed无效
+  96   3            AllDTs_off(); //关闭所有数码管
+  97   3          }
+  98   2        }
+  99   1      }
+ 100          
+ 101          void main()
+ 102          {
+ 103   1        BEEP_off();
+ 104   1        RELAY_off();
+ 105   1        AllDTs_off();
+ 106   1        //T0初值化
+ 107   1        Timer0Init();
+ 108   1        //主循环,只检测按键
+ 109   1        while(1) ScanKeys();
+ 110   1      }
+ 111          //改成单个LED呼吸灯闪烁，就只有单个LED呼吸灯，之后给出修改后的代码
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    499    ----
+   CONSTANT SIZE    =     18    ----
+C51 COMPILER V9.55   MAIN                                                                  02/07/2025 21:09:26 PAGE 3   
+
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      5       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      2    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

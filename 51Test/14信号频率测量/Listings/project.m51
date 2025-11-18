@@ -1,0 +1,301 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        12/20/2024  21:18:52  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+D:\360DOWNLOADS\C51\BIN\BL51.EXE .\Objects\STARTUP.obj, .\Objects\main.obj TO .\Objects\project PRINT (.\Listings\projec
+>> t.m51) RAMSIZE (256) DISABLEWARNING (16)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\STARTUP.obj (?C_STARTUP)
+  .\Objects\main.obj (MAIN)
+  D:\360DOWNLOADS\C51\LIB\C51S.LIB (?C_INIT)
+  D:\360DOWNLOADS\C51\LIB\C51S.LIB (?C?UIDIV)
+
+
+LINK MAP OF MODULE:  .\Objects\project (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     000DH     UNIT         ?DT?MAIN
+            DATA    0015H     0002H     UNIT         _DATA_GROUP_
+            IDATA   0017H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     0008H                  *** GAP ***
+            CODE    000BH     0003H     ABSOLUTE     
+                    000EH     000DH                  *** GAP ***
+            CODE    001BH     0003H     ABSOLUTE     
+                    001EH     07E2H                  *** GAP ***
+            CODE    0800H     008CH     UNIT         ?C_C51STARTUP
+            CODE    088CH     0057H     UNIT         ?PR?FREQVALUE2BUF?MAIN
+            CODE    08E3H     0055H     UNIT         ?C?LIB_CODE
+            CODE    0938H     004BH     UNIT         ?PR?DISPFREQVALUE?MAIN
+            CODE    0983H     003DH     UNIT         ?PR?TIME1ISR?MAIN
+            CODE    09C0H     002BH     UNIT         ?PR?_DT_DRV?MAIN
+            CODE    09EBH     001FH     UNIT         ?PR?_DELAY1MS?MAIN
+            CODE    0A0AH     001AH     UNIT         ?PR?TIMER01INIT?MAIN
+            CODE    0A24H     0016H     UNIT         ?C_INITSEG
+            CODE    0A3AH     0013H     UNIT         ?PR?MAIN?MAIN
+            CODE    0A4DH     0013H     UNIT         ?CO?MAIN
+            CODE    0A60H     000FH     UNIT         ?PR?BEEP_ON?MAIN
+            CODE    0A6FH     000FH     UNIT         ?PR?BEEP_OFF?MAIN
+            CODE    0A7EH     000FH     UNIT         ?PR?RELAY_ON?MAIN
+            CODE    0A8DH     000FH     UNIT         ?PR?RELAY_OFF?MAIN
+            CODE    0A9CH     000EH     UNIT         ?PR?_LED_DRV?MAIN
+            CODE    0AAAH     000DH     UNIT         ?PR?TIMER0ISR?MAIN
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\project (?C_STARTUP)
+
+
+SEGMENT                          DATA_GROUP 
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/20/2024  21:18:52  PAGE 2
+
+
+  +--> CALLED SEGMENT          START    LENGTH
+----------------------------------------------
+?C_C51STARTUP                  -----    -----
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN                  -----    -----
+  +--> ?PR?_LED_DRV?MAIN
+  +--> ?PR?BEEP_OFF?MAIN
+  +--> ?PR?RELAY_OFF?MAIN
+  +--> ?PR?TIMER01INIT?MAIN
+  +--> ?PR?DISPFREQVALUE?MAIN
+
+?PR?DISPFREQVALUE?MAIN         -----    -----
+  +--> ?PR?_DELAY1MS?MAIN
+  +--> ?PR?_DT_DRV?MAIN
+
+?PR?_DELAY1MS?MAIN             0015H    0002H
+  +--> ?PR?_DT_DRV?MAIN
+
+?PR?_DT_DRV?MAIN               -----    -----
+  +--> ?CO?MAIN
+
+*** NEW ROOT ***************************************************
+
+?PR?TIME1ISR?MAIN              -----    -----
+  +--> ?PR?FREQVALUE2BUF?MAIN
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\project (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C_STARTUP
+  C:0800H         SEGMENT       ?C_C51STARTUP
+  I:0017H         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0080H         SYMBOL        IDATALEN
+  C:0803H         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:0800H         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/20/2024  21:18:52  PAGE 3
+
+
+  N:0000H         SYMBOL        XBPSTACKTOP
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+  C:0000H         LINE#         126
+  C:0800H         LINE#         133
+  C:0802H         LINE#         134
+  C:0803H         LINE#         135
+  C:0804H         LINE#         136
+  C:0806H         LINE#         185
+  C:0809H         LINE#         196
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  C:088CH         PUBLIC        FreqValue2buf
+  D:00B0H         PUBLIC        P3
+  C:0A9CH         PUBLIC        _LED_drv
+  C:0AAAH         PUBLIC        Timer0isr
+  C:09F2H         PUBLIC        _Delay1ms
+  B:00A8H.7       PUBLIC        EA
+  D:00A8H         PUBLIC        IE
+  C:0983H         PUBLIC        Time1isr
+  D:00B8H         PUBLIC        IP
+  C:0A8DH         PUBLIC        RELAY_off
+  C:0A0AH         PUBLIC        Timer01init
+  C:0938H         PUBLIC        DispFreqValue
+  D:0008H         PUBLIC        times
+  C:0A3AH         PUBLIC        main
+  D:0009H         PUBLIC        freq_value
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+  C:0A6FH         PUBLIC        BEEP_off
+  C:0A7EH         PUBLIC        RELAY_on
+  C:09C0H         PUBLIC        _DT_drv
+  B:00A8H.1       PUBLIC        ET0
+  B:00A8H.3       PUBLIC        ET1
+  D:008CH         PUBLIC        TH0
+  D:008DH         PUBLIC        TH1
+  D:008AH         PUBLIC        TL0
+  D:008BH         PUBLIC        TL1
+  D:000BH         PUBLIC        pulse_cnt
+  B:0088H.4       PUBLIC        TR0
+  D:000DH         PUBLIC        DTbuf
+  B:0088H.6       PUBLIC        TR1
+  C:0A60H         PUBLIC        BEEP_on
+  D:00C8H         PUBLIC        T2CON
+  D:00D0H         PUBLIC        PSW
+  C:0A4DH         PUBLIC        SEGcode
+  C:09EEH         SYMBOL        L?0032
+  -------         PROC          L?0031
+  -------         ENDPROC       L?0031
+  C:09EEH         SYMBOL        L?0032
+  -------         PROC          _DELAY1MS
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/20/2024  21:18:52  PAGE 4
+
+
+  D:0006H         SYMBOL        xms
+  -------         DO            
+  D:0015H         SYMBOL        i
+  D:0016H         SYMBOL        j
+  -------         ENDDO         
+  C:09F2H         LINE#         3
+  C:09F2H         LINE#         4
+  C:09F2H         LINE#         5
+  C:09F6H         LINE#         6
+  C:09F6H         LINE#         8
+  C:09F9H         LINE#         9
+  C:09FCH         LINE#         11
+  C:09FFH         LINE#         12
+  C:0A02H         LINE#         13
+  C:0A07H         LINE#         14
+  C:0A09H         LINE#         15
+  -------         ENDPROC       _DELAY1MS
+  -------         PROC          _LED_DRV
+  D:0007H         SYMBOL        LEDdat
+  C:0A9CH         LINE#         23
+  C:0A9CH         LINE#         24
+  -------         ENDPROC       _LED_DRV
+  -------         PROC          BEEP_ON
+  C:0A60H         LINE#         27
+  C:0A60H         LINE#         28
+  -------         ENDPROC       BEEP_ON
+  -------         PROC          BEEP_OFF
+  C:0A6FH         LINE#         29
+  C:0A6FH         LINE#         30
+  -------         ENDPROC       BEEP_OFF
+  -------         PROC          RELAY_ON
+  C:0A7EH         LINE#         33
+  C:0A7EH         LINE#         34
+  -------         ENDPROC       RELAY_ON
+  -------         PROC          RELAY_OFF
+  C:0A8DH         LINE#         35
+  C:0A8DH         LINE#         36
+  -------         ENDPROC       RELAY_OFF
+  -------         PROC          _DT_DRV
+  D:0007H         SYMBOL        k
+  D:0005H         SYMBOL        DIG
+  C:09C0H         LINE#         39
+  C:09C0H         LINE#         40
+  C:09D8H         LINE#         41
+  -------         ENDPROC       _DT_DRV
+  -------         PROC          TIMER01INIT
+  C:0A0AH         LINE#         9
+  C:0A0AH         LINE#         10
+  C:0A0AH         LINE#         11
+  C:0A10H         LINE#         13
+  C:0A13H         LINE#         14
+  C:0A16H         LINE#         16
+  C:0A19H         LINE#         17
+  C:0A1DH         LINE#         18
+  C:0A1FH         LINE#         19
+  C:0A23H         LINE#         20
+  -------         ENDPROC       TIMER01INIT
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/20/2024  21:18:52  PAGE 5
+
+
+  -------         PROC          FREQVALUE2BUF
+  C:088CH         LINE#         23
+  C:088CH         LINE#         24
+  C:0899H         LINE#         25
+  C:08ADH         LINE#         26
+  C:08C1H         LINE#         27
+  C:08D5H         LINE#         28
+  C:08E2H         LINE#         29
+  -------         ENDPROC       FREQVALUE2BUF
+  -------         PROC          TIMER0ISR
+  C:0AAAH         LINE#         33
+  C:0AACH         LINE#         34
+  -------         ENDPROC       TIMER0ISR
+  -------         PROC          TIME1ISR
+  C:0983H         LINE#         36
+  C:0996H         LINE#         37
+  C:0998H         LINE#         38
+  C:099DH         LINE#         39
+  C:09A3H         LINE#         40
+  C:09A6H         LINE#         41
+  C:09ACH         LINE#         42
+  C:09AFH         LINE#         43
+  -------         ENDPROC       TIME1ISR
+  -------         PROC          DISPFREQVALUE
+  C:0938H         LINE#         46
+  C:0938H         LINE#         47
+  C:0938H         LINE#         48
+  C:093FH         LINE#         51
+  C:0943H         LINE#         52
+  C:094CH         LINE#         53
+  C:0952H         LINE#         54
+  C:095CH         LINE#         55
+  C:0964H         LINE#         56
+  C:096EH         LINE#         57
+  C:0975H         LINE#         58
+  -------         ENDPROC       DISPFREQVALUE
+  -------         PROC          MAIN
+  C:0A3AH         LINE#         62
+  C:0A3AH         LINE#         63
+  C:0A3AH         LINE#         64
+  C:0A3FH         LINE#         66
+  C:0A42H         LINE#         67
+  C:0A45H         LINE#         68
+  C:0A48H         LINE#         69
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        ?C?UIDIV
+  C:08E3H         PUBLIC        ?C?UIDIV
+  -------         ENDMOD        ?C?UIDIV
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 01EAH BYTE (23%) *
+******************************************************************************
+
+Program Size: data=24.0 xdata=0 code=704
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,59 @@
+C51 COMPILER V9.55   MAIN                                                                  11/27/2024 22:17:00 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\360Downloads\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings
+                    -\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <reg52.h>
+   2          #include <User.c>
+   3          sbit S7=P3^0;
+   4          sbit S6=P3^1;
+   5          sbit S5=P3^2;
+   6          sbit S4=P3^3;
+   7          
+   8          unsigned char ScanKey_Alone()
+   9          {
+  10   1        unsigned char KEYno = 0;
+  11   1        if(S7==0){Delay1ms(10);if(S7==0)KEYno=7;}
+  12   1        if(S6==0){Delay1ms(10);if(S6==0)KEYno=6;}
+  13   1        if(S5==0){Delay1ms(10);if(S5==0)KEYno=5;}
+  14   1        if(S4==0){Delay1ms(10);if(S4==0)KEYno=4;}
+  15   1        return KEYno; 
+  16   1      }
+  17          
+  18          void main()
+  19          { unsigned char keycode;
+  20   1        LED_drv(0xff);
+  21   1        while(1) 
+  22   1       {
+  23   2      //读取按键值
+  24   2        keycode = ScanKey_Alone();
+  25   2      //驱动LED显示键值
+  26   2          switch(keycode)
+  27   2         {
+  28   3            case 7:{LED_drv(~0x07);break;}
+  29   3            case 6:{LED_drv(~0x06);break;}
+  30   3            case 5:{LED_drv(~0x05);break;}
+  31   3            case 4:{LED_drv(~0x04);break;}
+  32   3            default:{LED_drv(~0x00);break;}
+  33   3         }
+  34   2       }
+  35   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    244    ----
+   CONSTANT SIZE    =     18    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

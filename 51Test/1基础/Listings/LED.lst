@@ -1,0 +1,84 @@
+C51 COMPILER V9.55   LED                                                                   10/30/2024 20:58:13 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE LED
+OBJECT MODULE PLACED IN .\Objects\LED.obj
+COMPILER INVOKED BY: D:\keil\C51\BIN\C51.EXE LED.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\LED.lst)
+                    - TABS(2) OBJECT(.\Objects\LED.obj)
+
+line level    source
+
+   1          #include <STC15F2K60S2.H>
+   2          #include <intrins.h>
+   3          #define LED_LE=P2
+   4          #define LED=P0
+   5          code char NUM[]={0xFE,0xFD,0xFB,0xF7,0xEF,0xDF,0xBF,0x7F};
+   6          void Delay1ms(unsigned int xms)   
+   7          {
+   8   1        while(xms)
+   9   1        {
+  10   2        unsigned char i, j;
+  11   2        i = 2;
+  12   2        j = 239;
+  13   2        do
+  14   2        {while (--j);
+  15   3          } while (--i);
+  16   2           xms=xms-1;
+  17   2        }
+  18   1      }
+  19          void main()
+  20          {
+  21   1         while(1)
+  22   1        {
+  23   2          unsigned char i;
+  24   2          P2=0x9F;
+  25   2          /*P2=0x9F;
+  26   2          P0=0xFE;
+  27   2          Delay1ms(1000);
+  28   2          P0=0xFD;
+  29   2          Delay1ms(1000);
+  30   2          P0=0xFB;
+  31   2          Delay1ms(1000);
+  32   2          P0=0xF7;
+  33   2          Delay1ms(1000);
+  34   2          P0=0xEF;
+  35   2          Delay1ms(1000);
+  36   2          P0=0xDF;
+  37   2          Delay1ms(1000);
+  38   2          P0=0xBF;
+  39   2          Delay1ms(1000);
+  40   2          P0=0x7F;
+  41   2          Delay1ms(1000);*/
+  42   2          for(i=0;i<9;i++)
+  43   2          {
+  44   3            P0=~(0x01>>i);
+  45   3            Delay1ms(1000);
+  46   3            P0=0xFF;
+  47   3            Delay1ms(1000);
+  48   3          }
+  49   2          for(i=0;i<9;i++)
+  50   2          {
+  51   3            P0=~(0x80>>i);
+  52   3            Delay1ms(1000);
+  53   3            P0=0xFF;
+  54   3            Delay1ms(1000);
+C51 COMPILER V9.55   LED                                                                   10/30/2024 20:58:13 PAGE 2   
+
+  55   3          }
+  56   2          
+  57   2        }
+  58   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    104    ----
+   CONSTANT SIZE    =      8    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       3
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

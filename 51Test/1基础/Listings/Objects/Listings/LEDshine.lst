@@ -1,0 +1,73 @@
+C51 COMPILER V9.55   LEDSHINE                                                              10/03/2024 17:47:44 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE LEDSHINE
+OBJECT MODULE PLACED IN .\Objects\LEDshine.obj
+COMPILER INVOKED BY: D:\keil\C51\BIN\C51.EXE LEDshine.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\LED
+                    -shine.lst) TABS(2) OBJECT(.\Objects\LEDshine.obj)
+
+line level    source
+
+   1          #include<reg52.h>
+   2          code char LED[]={0xFE,0xFD,0xFB,0xF7,0xEF,0xDF,0xBF,0x7F};
+   3          void Delayms(unsigned int xms)    
+   4          {
+   5   1        while(xms)
+   6   1        {
+   7   2        unsigned char i, j;
+   8   2        i = 2;
+   9   2        j = 239;
+  10   2        do
+  11   2        {
+  12   3          while (--j);
+  13   3          } while (--i);
+  14   2           xms=xms-1;
+  15   2        }
+  16   1      }
+  17          void main()
+  18          {
+  19   1           unsigned char x;
+  20   1           unsigned char a=0;
+  21   1           while(1)
+  22   1          { 
+  23   2           for(x=0;x<8;x++)
+  24   2          {
+  25   3           Delayms(250);
+  26   3           P2=LED[x];
+  27   3           Delayms(250);
+  28   3           P2=0xFF;
+  29   3          }
+  30   2           for(x=8;x>0;x--)
+  31   2          {
+  32   3           Delayms(250);
+  33   3           P2=LED[x];
+  34   3           Delayms(250);
+  35   3           P2=0xFF;
+  36   3          }
+  37   2           Delayms(250);
+  38   2           P2=0xFE;
+  39   2           Delayms(250);
+  40   2           P2=0xFF;
+  41   2          for(a=0;a<3;a++)
+  42   2          {Delayms(250);
+  43   3           P2=0;
+  44   3           Delayms(250);
+  45   3           P2=~P2;}
+  46   2        } 
+  47   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    103    ----
+   CONSTANT SIZE    =      8    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+C51 COMPILER V9.55   LEDSHINE                                                              10/03/2024 17:47:44 PAGE 2   
+
+   DATA SIZE        =   ----       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

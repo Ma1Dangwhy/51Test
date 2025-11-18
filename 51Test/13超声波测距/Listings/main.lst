@@ -1,0 +1,142 @@
+C51 COMPILER V9.55   MAIN                                                                  12/20/2024 20:34:08 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\360Downloads\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings
+                    -\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          //文件名CP13_Ultrasound_DisMeasure.c
+   2          #include <reg52.h>
+   3          #include <intrins.h> //包含汇编指令NOP
+   4          #include <absacc.h> //包含算术运算
+   5          #include "user.c"
+   6          sbit TX = P1^0; //串口2发射引脚
+   7          sbit RX = P1^1; //串口2接收引脚
+   8          //数码管显示数据缓冲区,初值为不显示
+   9          unsigned char DTbuf[] =
+  10          {17,17,17,17,17,17,17,17};
+  11          //定时器T1初始化
+  12          void Timer1Init(void)
+  13          {
+  14   1      //设置T1为定时器，模式为1
+  15   1      TMOD = TMOD & 0x0f | 0x10;
+  16   1      ET1= 0; //禁止T1中断，以查询方式处理
+  17   1      }
+  18          
+  19          //超声专用12μs延时子程序,@12MHz
+  20          void Delay12us()
+  21          { //针对1T单片机
+  22   1      unsigned char i; _nop_(); _nop_();
+  23   1      i = 33; while (--i);
+  24   1      }
+  25          
+  26          //发送8个40kHz超声脉冲子程序
+  27          void Send_Wave()
+  28          {
+  29   1      unsigned char j;
+  30   1      for ( j = 0; j< 8; j++) //发送8个超声脉冲
+  31   1      {
+  32   2      TX = 1; Delay12us();
+  33   2      TX = 0; Delay12us();
+  34   2      }
+  35   1      }
+  36          
+  37          //超声波测距子程序
+  38          void Distance_Measure()
+  39          {
+  40   1      unsigned int time = 0; //时间计数值变量定义
+  41   1      unsigned int distance = 0; //距离值变量定义
+  42   1      //将T1用作13位定时器，赋初值。注2^13=8192
+  43   1      TH1 = (65536-8192) / 256;
+  44   1      TL1 = (65536-8192) % 256;
+  45   1      Send_Wave(); //发送超声波脉冲
+  46   1      TR1 = 1; //启动T1计时
+  47   1      while ((RX == 1) && (TF1 == 0)); //未收到超声返回信号并且未发出溢出时等待
+  48   1      TR1 = 0; //停止计时
+  49   1      if ( TF1 == 0 ) //如果未溢出，则在正常测量范围
+  50   1      {
+  51   2      time = (TH1<<8 | TL1) - 57344; //计算计间计数值。注：57344 = 65536 - 8192
+  52   2      distance = time * 0.017 * 10; //计算距离。距离值扩大10位将数位转化为整数处理
+  53   2      DTbuf[0] = 18; //显示“L”，需要在user.c的SEGcode中补加段码0xc7
+  54   2        if ((distance/1000) != 0 ) //如果百位不为零
+C51 COMPILER V9.55   MAIN                                                                  12/20/2024 20:34:08 PAGE 2   
+
+  55   2      DTbuf[4] = distance / 1000; //显示百位
+  56   2      else
+  57   2      DTbuf[4] = 17; //否则百位不显示
+  58   2      //如果百位或者十位不为零
+  59   2      if ((( distance/1000) != 0 ) || (((distance%1000 )/100) != 0 ))
+  60   2      DTbuf[5] = ( distance % 1000) / 100; //显示十位
+  61   2      else
+  62   2      DTbuf[5] = 17; //否则十位不显示
+  63   2      DTbuf[6] = ( distance % 100 ) / 10; //显示个位
+  64   2      DTbuf[7] = distance % 10; //显示小数位
+  65   2      }
+  66   1      else //定时器溢出，超出了测量范围
+  67   1      {
+  68   2      TF1 = 0; //清除溢出标志
+  69   2      DTbuf[0] = 15; //设置标志F
+  70   2      DTbuf[5] = 17; //不显示
+  71   2      DTbuf[6] = 17; //不显示
+  72   2      DTbuf[7] = 17; //不显示
+  73   2      }
+  74   1      }
+  75          //数码管动态扫描子程序
+  76          void DTdisp_dynamic()
+  77          {
+  78   1      DT_drv (0,DTbuf[0]); Delay1ms(2); //显示标识
+  79   1      DT_drv (4,DTbuf[4]); Delay1ms(2); //显示百位
+  80   1      DT_drv (5,DTbuf[5]); Delay1ms(2); //显示十位
+  81   1      //正常显示时个位带小数儿，超出测距范围时不显示，因此需要特殊处理。
+  82   1      if (DTbuf[6] != 17)
+  83   1      P0 = SEGcode[DTbuf[6]] & 0x7f; //给段码加小数点
+  84   1      else
+  85   1      P0 = 0xff; //不显示
+  86   1      DTseg_en; //打开段码通道锁存器
+  87   1      ALL_off; //关闭锁存器
+  88   1      P0 = 0x01<<6; //送位码
+  89   1      DTbit_en; //打开位码通道锁存器
+  90   1      ALL_off; //关闭锁存器
+  91   1      Delay1ms(2); //延时2ms
+  92   1      DT_drv (7,DTbuf[7]); //显示小数位
+  93   1      Delay1ms(2);
+  94   1      }
+  95          
+  96          void main()
+  97          {
+  98   1      unsigned char LOOPcnt = 0;
+  99   1      BEEP_off();
+ 100   1      RELAY_off();
+ 101   1      LED_drv(0xff);
+ 102   1      Timer1Init();
+ 103   1      while(1)
+ 104   1      {
+ 105   2      DTdisp_dynamic();
+ 106   2      LOOPcnt++;
+ 107   2      //调整测距频度，每10个循环周期只测一次
+ 108   2      if ( LOOPcnt % 10 == 0 )
+ 109   2      {
+ 110   3      LOOPcnt = 0;
+ 111   3      Distance_Measure();
+ 112   3      }
+ 113   2      }
+ 114   1      }
+
+
+C51 COMPILER V9.55   MAIN                                                                  12/20/2024 20:34:08 PAGE 3   
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    513    ----
+   CONSTANT SIZE    =     19    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      8       3
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

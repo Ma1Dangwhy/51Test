@@ -1,0 +1,60 @@
+C51 COMPILER V9.55   MAIN                                                                  11/30/2024 21:48:15 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\360Downloads\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings
+                    -\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <STC15F2K60S2.h>
+   2          #include "User.c" //中断次数变量定义
+   3          
+   4          unsigned char times = 0;
+   5          unsigned char led = 0xff;
+   6          //定时器T0初始化子程序
+   7          
+   8          void Timer0init ()
+   9          { // T0设置为Mode 0：16位定时,自动重装初值
+  10   1      TMOD &= 0xf0; //xxxx_0000
+  11   1      //计算并赋初值,50ms定时
+  12   1      TH0 = (65536 - 50000) / 256;
+  13   1      TL0 = (65536 - 50000) % 256;
+  14   1      ET0 = 1; // 允许T0中断
+  15   1      EA = 1; // 开中断
+  16   1      TR0 = 1; } // 启动T0
+  17          //定时器T0中断服务程序
+  18          
+  19          void Timer0isr () interrupt 1
+  20          { times++; // 中断次数加1
+  21   1      if( times % 10 == 0 ) // 500ms到？
+  22   1      { led^=0x01; LED_drv(led); } // 是,L1翻转
+  23   1      if ( times == 100 ) // 5000ms到？
+  24   1      // 是,LED8翻转,同时将次数清0
+  25   1      { led^=0x80; LED_drv(led); times = 0; }
+  26   1      }
+  27          //主程序
+  28          
+  29          void main()
+  30          { BEEP_off();
+  31   1        RELAY_off();
+  32   1        LED_drv(0xff);
+  33   1        Timer0init();
+  34   1        LED_en;
+  35   1        while(1) ;
+  36   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    237    ----
+   CONSTANT SIZE    =     18    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =      2       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

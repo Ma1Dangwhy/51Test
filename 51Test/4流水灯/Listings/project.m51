@@ -1,0 +1,309 @@
+BL51 BANKED LINKER/LOCATER V6.22                                                        11/03/2024  21:27:04  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
+D:\KEIL\C51\BIN\BL51.EXE .\Objects\STARTUP.obj, .\Objects\project2.obj, .\Objects\user.obj TO .\Objects\project PRINT (.
+>> \Listings\project.m51) RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\STARTUP.obj (?C_STARTUP)
+  .\Objects\project2.obj (PROJECT2)
+  .\Objects\user.obj (USER)
+
+
+LINK MAP OF MODULE:  .\Objects\project (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0002H     UNIT         _DATA_GROUP_
+            DATA    000AH     0001H     UNIT         ?DT?LED_RUNNING?PROJECT2
+            IDATA   000BH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     004FH     UNIT         ?PR?LED_RUNNING?PROJECT2
+            CODE    084FH     003DH     UNIT         ?PR?DTDISP_STATIC?PROJECT2
+            CODE    088CH     003DH     UNIT         ?PR?DT?PROJECT2
+            CODE    08C9H     002BH     UNIT         ?PR?_DT_DRV?PROJECT2
+            CODE    08F4H     0021H     UNIT         ?PR?_DELAY1MS?PROJECT2
+            CODE    0915H     0012H     UNIT         ?CO?PROJECT2
+            CODE    0927H     000FH     UNIT         ?PR?BEEP_ON?PROJECT2
+            CODE    0936H     000FH     UNIT         ?PR?BEEP_OFF?PROJECT2
+            CODE    0945H     000FH     UNIT         ?PR?RELAY_ON?PROJECT2
+            CODE    0954H     000FH     UNIT         ?PR?RELAY_OFF?PROJECT2
+            CODE    0963H     000EH     UNIT         ?PR?_LED_DRV?PROJECT2
+            CODE    0971H     000CH     UNIT         ?C_C51STARTUP
+            CODE    097DH     0005H     UNIT         ?PR?MAIN?PROJECT2
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\project (?C_STARTUP)
+
+
+SEGMENT                              DATA_GROUP 
+  +--> CALLED SEGMENT              START    LENGTH
+--------------------------------------------------
+?C_C51STARTUP                      -----    -----
+  +--> ?PR?MAIN?PROJECT2
+
+?PR?MAIN?PROJECT2                  -----    -----
+  +--> ?PR?DT?PROJECT2
+
+?PR?DT?PROJECT2                    -----    -----
+BL51 BANKED LINKER/LOCATER V6.22                                                      11/03/2024  21:27:04  PAGE 2
+
+
+  +--> ?PR?BEEP_OFF?PROJECT2
+  +--> ?PR?RELAY_OFF?PROJECT2
+  +--> ?PR?_LED_DRV?PROJECT2
+  +--> ?PR?_DELAY1MS?PROJECT2
+
+?PR?_DELAY1MS?PROJECT2             0008H    0002H
+  +--> ?PR?_DT_DRV?PROJECT2
+
+?PR?_DT_DRV?PROJECT2               -----    -----
+  +--> ?CO?PROJECT2
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\project (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C_STARTUP
+  C:0971H         SEGMENT       ?C_C51STARTUP
+  I:000BH         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0080H         SYMBOL        IDATALEN
+  C:0974H         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:0971H         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+  N:0000H         SYMBOL        XBPSTACKTOP
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+  C:0000H         LINE#         126
+  C:0971H         LINE#         133
+  C:0973H         LINE#         134
+  C:0974H         LINE#         135
+  C:0975H         LINE#         136
+  C:0977H         LINE#         185
+  C:097AH         LINE#         196
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        PROJECT2
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+BL51 BANKED LINKER/LOCATER V6.22                                                      11/03/2024  21:27:04  PAGE 3
+
+
+  D:00B0H         PUBLIC        P3
+  C:0963H         PUBLIC        _LED_drv
+  C:08FDH         PUBLIC        _Delay1ms
+  D:00A8H         PUBLIC        IE
+  C:088CH         PUBLIC        DT
+  D:00B8H         PUBLIC        IP
+  C:0954H         PUBLIC        RELAY_off
+  C:097DH         PUBLIC        main
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  C:084FH         PUBLIC        DTdisp_static
+  C:0936H         PUBLIC        BEEP_off
+  C:0800H         PUBLIC        LED_running
+  C:0945H         PUBLIC        RELAY_on
+  C:08C9H         PUBLIC        _DT_drv
+  C:0927H         PUBLIC        BEEP_on
+  D:00C8H         PUBLIC        T2CON
+  D:00D0H         PUBLIC        PSW
+  C:0915H         PUBLIC        SEGcode
+  C:08F6H         SYMBOL        L?0048
+  C:08F9H         SYMBOL        L?0049
+  -------         PROC          L?0047
+  -------         ENDPROC       L?0047
+  C:08F6H         SYMBOL        L?0048
+  C:08F9H         SYMBOL        L?0049
+  -------         PROC          _DELAY1MS
+  D:0006H         SYMBOL        xms
+  -------         DO            
+  D:0008H         SYMBOL        i
+  D:0009H         SYMBOL        j
+  -------         ENDDO         
+  C:08FDH         LINE#         9
+  C:08FDH         LINE#         10
+  C:08FDH         LINE#         11
+  C:0901H         LINE#         12
+  C:0901H         LINE#         14
+  C:0904H         LINE#         15
+  C:0907H         LINE#         17
+  C:090AH         LINE#         18
+  C:090DH         LINE#         19
+  C:0912H         LINE#         20
+  C:0914H         LINE#         21
+  -------         ENDPROC       _DELAY1MS
+  -------         PROC          _LED_DRV
+  D:0007H         SYMBOL        LEDdat
+  C:0963H         LINE#         29
+  C:0963H         LINE#         30
+  -------         ENDPROC       _LED_DRV
+  -------         PROC          BEEP_ON
+  C:0927H         LINE#         33
+  C:0927H         LINE#         34
+  -------         ENDPROC       BEEP_ON
+  -------         PROC          BEEP_OFF
+  C:0936H         LINE#         35
+  C:0936H         LINE#         36
+  -------         ENDPROC       BEEP_OFF
+  -------         PROC          RELAY_ON
+BL51 BANKED LINKER/LOCATER V6.22                                                      11/03/2024  21:27:04  PAGE 4
+
+
+  C:0945H         LINE#         39
+  C:0945H         LINE#         40
+  -------         ENDPROC       RELAY_ON
+  -------         PROC          RELAY_OFF
+  C:0954H         LINE#         41
+  C:0954H         LINE#         42
+  -------         ENDPROC       RELAY_OFF
+  -------         PROC          _DT_DRV
+  D:0007H         SYMBOL        k
+  D:0005H         SYMBOL        DIG
+  C:08C9H         LINE#         45
+  C:08C9H         LINE#         46
+  C:08E1H         LINE#         47
+  -------         ENDPROC       _DT_DRV
+  -------         PROC          DTDISP_STATIC
+  -------         DO            
+  D:0003H         SYMBOL        i
+  D:0004H         SYMBOL        j
+  -------         ENDDO         
+  C:084FH         LINE#         4
+  C:084FH         LINE#         5
+  C:084FH         LINE#         7
+  C:0851H         LINE#         8
+  C:0853H         LINE#         9
+  C:0857H         LINE#         10
+  C:085EH         LINE#         11
+  C:0862H         LINE#         13
+  C:0864H         LINE#         14
+  C:0864H         LINE#         15
+  C:086BH         LINE#         16
+  C:0873H         LINE#         17
+  C:0876H         LINE#         19
+  C:0879H         LINE#         20
+  C:0881H         LINE#         21
+  C:0884H         LINE#         22
+  C:0887H         LINE#         23
+  C:088BH         LINE#         24
+  -------         ENDPROC       DTDISP_STATIC
+  -------         PROC          DT
+  C:088CH         LINE#         26
+  C:088CH         LINE#         27
+  C:088FH         LINE#         28
+  C:0892H         LINE#         29
+  C:0897H         LINE#         30
+  C:0897H         LINE#         31
+  C:0897H         LINE#         32
+  C:089BH         LINE#         33
+  C:089EH         LINE#         34
+  C:08A0H         LINE#         35
+  C:08A3H         LINE#         36
+  C:08A7H         LINE#         37
+  C:08AAH         LINE#         38
+  C:08ACH         LINE#         39
+  C:08AFH         LINE#         40
+  C:08B3H         LINE#         41
+  C:08B6H         LINE#         42
+  C:08B9H         LINE#         43
+BL51 BANKED LINKER/LOCATER V6.22                                                      11/03/2024  21:27:04  PAGE 5
+
+
+  C:08BCH         LINE#         44
+  C:08BEH         LINE#         45
+  C:08C1H         LINE#         46
+  C:08C4H         LINE#         47
+  C:08C7H         LINE#         49
+  -------         ENDPROC       DT
+  -------         PROC          LED_RUNNING
+  -------         DO            
+  D:000AH         SYMBOL        i
+  -------         ENDDO         
+  C:0800H         LINE#         52
+  C:0800H         LINE#         53
+  C:0800H         LINE#         54
+  C:0800H         LINE#         55
+  C:0800H         LINE#         57
+  C:0803H         LINE#         58
+  C:0806H         LINE#         59
+  C:0806H         LINE#         60
+  C:0816H         LINE#         61
+  C:0819H         LINE#         62
+  C:081CH         LINE#         63
+  C:081FH         LINE#         64
+  C:0828H         LINE#         66
+  C:0832H         LINE#         67
+  C:0832H         LINE#         68
+  C:0842H         LINE#         69
+  C:0845H         LINE#         70
+  C:0848H         LINE#         71
+  C:084BH         LINE#         72
+  -------         ENDPROC       LED_RUNNING
+  -------         PROC          MAIN
+  C:097DH         LINE#         77
+  C:097DH         LINE#         78
+  C:097DH         LINE#         79
+  C:097DH         LINE#         80
+  C:097DH         LINE#         81
+  C:0980H         LINE#         83
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        PROJECT2
+
+  -------         MODULE        USER
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  -------         ENDMOD        USER
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?BEEP_ON?PROJECT2
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?RELAY_ON?PROJECT2
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?DTDISP_STATIC?PROJECT2
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?LED_RUNNING?PROJECT2
+
+******************************************************************************
+BL51 BANKED LINKER/LOCATER V6.22                                                      11/03/2024  21:27:04  PAGE 6
+
+
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0185H BYTE (18%) *
+******************************************************************************
+
+Program Size: data=12.0 xdata=0 code=389
+LINK/LOCATE RUN COMPLETE.  4 WARNING(S),  0 ERROR(S)

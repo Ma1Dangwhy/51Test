@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\LEDshine.obj" 
+TO ".\Objects\1.LEDµÆ" 
+PRINT(".\Listings\1.m51") RAMSIZE(256) 

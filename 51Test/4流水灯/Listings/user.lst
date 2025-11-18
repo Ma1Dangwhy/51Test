@@ -1,0 +1,66 @@
+C51 COMPILER V9.55   USER                                                                  11/03/2024 21:27:04 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE USER
+OBJECT MODULE PLACED IN .\Objects\user.obj
+COMPILER INVOKED BY: D:\keil\C51\BIN\C51.EXE user.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\user.ls
+                    -t) TABS(2) OBJECT(.\Objects\user.obj)
+
+line level    source
+
+   1          /*#include <reg52.h>
+   2          #include <user.h>
+   3          void Delay1ms(unsigned int xms)   
+   4          {
+   5            while(xms)
+   6            {
+   7            unsigned char i, j;
+   8            i = 2;
+   9            j = 239;
+  10            do
+  11            {while (--j);
+  12              } while (--i);
+  13               xms=xms-1;
+  14            }
+  15          }
+  16          
+  17          //数码管断码(0,1,2,3,4,5,6,7,8,9)
+  18          unsigned char code SEGcode[] =
+  19          {0xc0,0xf9,0xa4,0xb0,0x99,0x92,0x82,0xf8,0x80,0x90,0x88,
+  20          0x80,0xc6,0xc0,0x86,0x8e,0xbf,0xff};
+  21          
+  22          //LED驱动子程序
+  23          void LED_drv(unsigned char LEDdat)
+  24          { P0 = LEDdat; LED_en; ALL_off; }
+  25          
+  26          //蜂鸣器驱动子程序
+  27          void BEEP_on(void)//蜂鸣器打开
+  28          { P0 |= 0x40; BEEP_en; ALL_off; }
+  29          void BEEP_off(void)//蜂鸣器关闭
+  30          { P0 &= 0xBF; BEEP_en; ALL_off; }
+  31          
+  32          //继电器驱动子程序
+  33          void RELAY_on(void)//继电器打开
+  34          { P0 |= 0x10; RELAY_en; ALL_off; }
+  35          void RELAY_off(void)//继电器关闭
+  36          { P0 &= 0xEF; RELAY_en; ALL_off; }
+  37          
+  38          //数码管驱动子程序
+  39          void DT_drv(unsigned char k , unsigned char DIG)
+  40          { P0 = 0x01 << k; DTbit_en; ALL_off;
+  41          P0 = SEGcode[DIG]; DTseg_en; ALL_off; }
+  42          */
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   ----    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

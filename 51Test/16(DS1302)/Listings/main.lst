@@ -1,0 +1,161 @@
+C51 COMPILER V9.55   MAIN                                                                  01/03/2025 21:54:42 PAGE 1   
+
+
+C51 COMPILER V9.55, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: D:\360Downloads\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings
+                    -\main.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include "reg52.h"
+   2          #include "User.c"
+   3          #include <intrins.h>
+   4          sbit SCK = P1^7;
+   5          sbit SDA = P2^3;
+   6          sbit RST = P1^3;
+   7          #include "DS1302.c"
+   8          sbit S6 = P3^1;
+   9          sbit S5 = P3^2;
+  10          sbit S4 = P3^3;
+  11          
+  12          unsigned char code RTC_Waddr[7] =
+  13          {0x80,0x82,0x84,0x86,0x88,0x8a,0x8c};
+  14          //定义RTC读地址
+  15          unsigned char code RTC_Raddr[7] =
+  16          {0x81,0x83,0x85,0x87,0x89,0x8b,0x8d};
+  17          //定义初始时间：秒,分,时,日,月,week,年
+  18          unsigned char RTCtime[7] =
+  19          {0x24,0x58,0x23,0x03,0x01,0x05,0x25};
+  20          //启停标志,高电平时停止
+  21          unsigned char ClkHalt = 0;
+  22          //时分秒变量
+  23          unsigned char hour,min,sec;
+  24          //数码显示数据缓存区
+  25          unsigned char DTbuf[] = {0,0,16,0,0,16,0,0};
+  26          //定义按键消抖缓存变量
+  27          unsigned char S4buf=0xff,S5buf=0xff,S6buf=0xff;
+  28          //数码管序号变量
+  29          unsigned char DTno=0xff;
+  30          
+  31          //定时器T1初始化子程序
+  32          void Timer1init()
+  33          { //设置T1为模式0：16位定时,自动重装初值
+  34   1      TMOD &= 0x0f; //0000_xxxx
+  35   1      //2ms定时,[12T]赋初值
+  36   1      TH1 = (65536 - 2000) / 256;
+  37   1      TL1 = (65536 - 2000) % 256;
+  38   1      ET1 = 1; // 允许T1中断
+  39   1      EA = 1; // 开总中断
+  40   1      TR1 = 1; } // 启动T1
+  41          
+  42          //DS1302初始化子程序
+  43          void Init_DS1302_time(void)
+  44          { unsigned char i; //定义循环变量
+  45   1      //解除DS1302写保护(WP=0)
+  46   1      Write_Ds1302_Byte(0x8E,0x00);
+  47   1      //依次写入7个时间参数
+  48   1      for(i = 0; i < 7; i++)
+  49   1      Write_Ds1302_Byte(RTC_Waddr[i],RTCtime[i]);
+  50   1      }
+  51          
+  52          //读取时、分、秒子程序
+  53          void Read_DS1302_time()
+  54          { //注：秒分时数据为BCD码
+C51 COMPILER V9.55   MAIN                                                                  01/03/2025 21:54:42 PAGE 2   
+
+  55   1      sec = Read_Ds1302_Byte(0x81);
+  56   1      min = Read_Ds1302_Byte(0x83);
+  57   1      hour = Read_Ds1302_Byte(0x85);
+  58   1      sec &= 0x7f;
+  59   1      DTbuf[6] = sec >>4;
+  60   1      DTbuf[7] = sec & 0x0f;
+  61   1      min &= 0x7f;
+  62   1      DTbuf[3] = min >>4;
+  63   1      DTbuf[4] = min & 0x0f;
+  64   1      hour &= 0x3f;
+  65   1      DTbuf[0] = hour >>4 ;
+  66   1      DTbuf[1] = hour & 0x0f;
+  67   1      }
+  68          
+  69          //定时器T1中断服务程序
+  70          void Timer1isr () interrupt 3
+  71          { //数码管刷新
+  72   1        DTno++;
+  73   1        DTno &= 0x07;
+  74   1        DT_drv( DTno, DTbuf[DTno]);
+  75   1      //检测按键状态,左移存入缓冲区
+  76   1        S4buf = (S4buf << 1) | S4;
+  77   1        S5buf = (S5buf << 1) | S5;
+  78   1        S6buf = (S6buf << 1) | S6;
+  79   1      }
+  80          
+  81          //按键检测与处理子程序
+  82          void ScanKey_Alone()
+  83          { //检测S4 - 启停控制
+  84   1        if (S4buf == 0x00 )
+  85   1        { ClkHalt = ~ClkHalt;
+  86   2          if ( ClkHalt )
+  87   2            Write_Ds1302_Byte(0x80,sec | 0x80 );
+  88   2          else
+  89   2            Write_Ds1302_Byte(0x80,sec & 0x7f );
+  90   2          while ( S4buf != 0xff ); }
+  91   1      //检测S5 - 分钟减
+  92   1        if ( ClkHalt & ( S5buf == 0x00 ))
+  93   1        { //将分钟BCD码转换为二进制数
+  94   2          min = (min>>4)*10 + min%16;
+  95   2          if ( min == 0 ) min = 59;
+  96   2          else min--; //分钟减1
+  97   2      //再将二进制数还原为BCD码 
+  98   2          min = ((min/10)<<4) + min%10;
+  99   2      //写入并更新显示数据
+ 100   2          Write_Ds1302_Byte(0x82,min);
+ 101   2          DTbuf[3] = min >>4;
+ 102   2          DTbuf[4] = min & 0x0f;
+ 103   2          while ( S5buf != 0xff ); }
+ 104   1      //检测S6 - 分钟加
+ 105   1        if ( ClkHalt & ( S6buf == 0x00 ))
+ 106   1        { //将分钟BCD码转换为二进制数
+ 107   2          min = (min>>4)*10 + min%16;
+ 108   2          if (min == 59) min = 0;
+ 109   2          else min++; //分钟加1
+ 110   2      //再将二进制数还原为BCD码
+ 111   2          min = (( min/10)<<4 ) + min%10;
+ 112   2      //写入并更新显示数据
+ 113   2          Write_Ds1302_Byte(0x82,min);
+ 114   2          DTbuf[3] = min >>4;
+ 115   2          DTbuf[4] = min & 0x0f;
+ 116   2          while(( S6buf != 0xff));
+C51 COMPILER V9.55   MAIN                                                                  01/03/2025 21:54:42 PAGE 3   
+
+ 117   2          }
+ 118   1      if ( !ClkHalt ) Read_DS1302_time();
+ 119   1      }
+ 120          
+ 121          // 主程序
+ 122          void main()
+ 123          { BEEP_off();
+ 124   1      RELAY_off();
+ 125   1      LED_drv(0xff);
+ 126   1      //初始化,设置初始时间
+ 127   1      Init_DS1302_time();
+ 128   1        Timer1init(); //定时器初始化
+ 129   1      while(1) {
+ 130   2      LED_drv(~min); //显示分,for DEBUG
+ 131   2      //按键检测与处理
+ 132   2      ScanKey_Alone(); }
+ 133   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    650    ----
+   CONSTANT SIZE    =     33    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     23       2
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
